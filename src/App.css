@@ -1,0 +1,76 @@
+/* folder row */
+.folder {
+  margin-top: 6px;
+  background-color: lightgray;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* keeps name left, controls right */
+  padding: 6px 8px;
+  width: 320px;         /* slightly wider for controls */
+  cursor: pointer;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* controls container on the right of the folder row */
+.folder-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;             /* space between buttons */
+}
+
+/* small neutral button style */
+.folder-controls button {
+  font-size: 13px;
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* input row when adding new item */
+.inputContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+/* icon / folder marker */
+.inputContainer > span {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+/* the actual text input: inline block and constrained width */
+.inputContainer__input {
+  margin: 0;
+  padding: 6px 8px;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-width: 180px;
+  max-width: 440px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+/* file rows (single items) */
+.file {
+  margin-top: 6px;
+  padding-left: 10px;
+  display: block;        /* not flex-column — keeps simple text lines */
+  color: #eee;
+}
+
+/* optional: make folder name text not selectable during click toggles */
+.folder > span {
+  user-select: none;
+}
+
+/* small responsive tweak */
+@media (max-width: 480px) {
+  .folder { width: 100%; }
+  .inputContainer__input { min-width: 120px; }
+}
